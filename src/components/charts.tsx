@@ -52,7 +52,7 @@ export function BarChart({ labels, values, label }: { labels: string[]; values: 
 
 export const DONUT_COLORS = ["#0F2418", "#E8C46A", "#3D6B8E", "#2E6B46", "#A8742A", "#B3452F", "#6E7263", "#C9A95B"];
 
-export function Donut({ segments }: { segments: { label: string; value: number }[] }) {
+export function Donut({ segments, unit = ["order", "orders"], title = "Orders by status" }: { segments: { label: string; value: number }[]; unit?: [string, string]; title?: string }) {
   const sum = segments.reduce((a, s) => a + s.value, 0);
   const total = sum || 1;
   const size = 160, stroke = 20, R = (size - stroke) / 2, C = 2 * Math.PI * R;
@@ -84,13 +84,13 @@ export function Donut({ segments }: { segments: { label: string; value: number }
   return (
     <div className="donut">
       <div className="donut-chart">
-        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Orders by status, ${sum} in total`}>
+        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${title}, ${sum} in total`}>
           <circle cx={size / 2} cy={size / 2} r={R} fill="none" stroke="#EFE9D8" strokeWidth={stroke} />
           {arcs}
         </svg>
         <div className="donut-total">
           <b>{sum}</b>
-          <span>{sum === 1 ? "order" : "orders"}</span>
+          <span>{sum === 1 ? unit[0] : unit[1]}</span>
         </div>
       </div>
       <div className="donut-legend">
